@@ -20,13 +20,13 @@ Automatic grayscale image colorization using a conditional generative adversaria
 
 ChromaForge operates in the CIE LAB color space. Given a grayscale image — which is equivalent to the L (lightness) channel — the model predicts the A and B (chrominance) channels. This formulation, introduced by Zhang et al. (2016), avoids the entanglement of color and brightness that makes RGB-based colorization harder to learn.
 
-The project compares three progressively capable formulations trained on the same dataset under identical conditions:
+The project compares three progressively capable formulations trained on images from COCO 2017:
 
 | Model | PSNR (dB) ↑ | SSIM ↑ | Colorfulness ↑ |
 |-------|------------:|-------:|---------------:|
 | CNN regression baseline | 23.24 | 0.909 | 13.7 |
 | U-Net + L1 loss | **23.74** | **0.914** | 16.1 |
-| U-Net + cGAN (this work) | 23.67 | 0.891 | **31.8** |
+| U-Net + cGAN (this work) | 23.67 | 0.905 | **31.8** |
 
 *Note: Baselines trained on 20k-image subset (20 epochs); cGAN trained on full 118k dataset (100 epochs). See report for discussion of this asymmetry.*
 

@@ -120,13 +120,13 @@ Systematic record of all training runs conducted for the ChromaForge comparative
 |-------|--------|-------------|--------|-------------|-------------|-----------|
 | CNN Baseline | 0.17M | 20,000 | 20 | 23.24 | 0.909 | 13.7 |
 | U-Net + L1 | 54.4M | 20,000 | 20 | 23.74 | 0.914 | 16.1 |
-| **cGAN (ours)** | 54.4M + 2.8M | 118,287 | 100 | 23.67 | 0.891 | **31.8** |
+| **cGAN (ours)** | 54.4M + 2.8M | 118,287 | 100 | 23.67 | 0.905 | **31.8** |
 
 ### Key takeaways
 1. **Architecture matters for structure, not color**: U-Net skip connections improve PSNR by ~0.5 dB over CNN baseline, but only modestly increase colorfulness
-2. **Loss function determines colorfulness**: The adversarial loss is the dominant factor in producing vivid, realistic colors (CF: 31.8 vs 16.1 for the same architecture)
+2. **The cGAN is much more colorful**: CF is 31.8 vs 16.1 for the same generator trained with L1 only. The adversarial loss is the likely reason, but the cGAN also had more data and epochs, so this is not isolated yet
 3. **PSNR rewards desaturation**: The regression baselines achieve competitive/higher PSNR precisely because predicting grey is the "safe" strategy that minimizes MSE
-4. **Training compute asymmetry**: The baselines were trained with ~17× fewer image-epochs than the cGAN. Retraining with matched compute is a planned follow-up
+4. **Training compute asymmetry**: The baselines were trained with ~30× fewer image-epochs than the cGAN. Retraining with matched compute is a planned follow-up
 
 ---
 

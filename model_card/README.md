@@ -54,7 +54,7 @@ Validation set metrics (COCO 2017, 90/10 split):
 |-------|-------------|--------|----------------|
 | CNN Baseline | 23.24 | 0.909 | 13.7 |
 | U-Net + L1 | **23.74** | **0.914** | 16.1 |
-| **U-Net + cGAN** | 23.67 | 0.891 | **31.8** |
+| **U-Net + cGAN** | 23.67 | 0.905 | **31.8** |
 
 The cGAN model achieves colorfulness scores within the range of natural
 photographs (25–40) while maintaining competitive PSNR and SSIM. The

@@ -307,8 +307,8 @@ The cGAN model (Model~3) was trained on the full COCO 2017 training set for
 We acknowledge this asymmetry as a limitation (see Section~8); the baseline
 results therefore represent a lower bound on what these architectures could
 achieve with matched compute. Despite this disadvantage, the baselines still
-achieve competitive PSNR and SSIM, which strengthens the conclusion that
-colorfulness differences are primarily attributable to the loss function.
+achieve competitive PSNR and SSIM. Because the cGAN also saw more images for more
+epochs, the colorfulness gap cannot be attributed to the loss function alone.
 
 \begin{center}
 \begin{tabular}{llll}
@@ -362,7 +362,8 @@ typically scores 25--40.
 \centering
 \caption{Validation set results on COCO 2017. PSNR and SSIM are computed between
 predicted and ground-truth colorizations. Colorfulness is a reference-free
-perceptual metric measured on the predicted images only.
+perceptual metric measured on the predicted images only. PSNR and SSIM are the
+best value over all epochs; colorfulness is an average over epochs.
 $\uparrow$ = higher is better. Best value in each column is \textbf{bolded}.
 Note: baselines were trained on a 20k-image subset for 20 epochs; the cGAN
 was trained on the full 118k dataset for 100 epochs (see Section~5.2).}
@@ -373,7 +374,7 @@ was trained on the full 118k dataset for 100 epochs (see Section~5.2).}
 \midrule
 CNN Regression (baseline) & 23.24 & 0.909 & 13.7  \\
 U-Net + L1                & \textbf{23.74} & \textbf{0.914} & 16.1 \\
-U-Net + cGAN (ours)       & 23.67 & 0.891 & \textbf{31.8} \\
+U-Net + cGAN (ours)       & 23.67 & 0.905 & \textbf{31.8} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -475,10 +476,10 @@ L1 models were trained on a 20,000-image subset for 20 epochs, while the cGAN
 was trained on the full 118,287-image dataset for 100 epochs. This asymmetry
 means the baseline PSNR/SSIM values represent a lower bound; with matched compute,
 the baselines would likely achieve higher scores. However, we note that even
-under this disadvantage, the baselines achieve \emph{competitive} PSNR and SSIM,
-which strengthens the conclusion that colorfulness differences are primarily
-attributable to the loss function, not the training data volume. A controlled
-replication with matched compute is planned.
+under this disadvantage, the baselines achieve \emph{competitive} PSNR and SSIM.
+The higher colorfulness of the cGAN fits what is known about adversarial losses,
+but this experiment does not separate the effect of the loss from the effect of
+extra training data and epochs. A replication with matched compute is planned.
 
 \textbf{Missing perceptual metrics.} We report PSNR, SSIM, and colorfulness but
 omit Fr\'echet Inception Distance (FID) and Learned Perceptual Image Patch
@@ -514,12 +515,12 @@ represents a natural next step.
 
 We have presented a systematic comparison of three deep learning formulations
 for automatic grayscale image colorization, implemented within a single codebase
-and evaluated on common metrics. The central finding is that the choice of loss
-function matters more than the choice of architecture for the colorfulness of
-predictions: even a simple CNN trained adversarially will produce more vivid
-colorizations than a sophisticated U-Net trained with L1 loss alone. At the same
-time, PSNR and colorfulness capture different aspects of quality and neither is
-sufficient on its own.
+and evaluated on common metrics. The main result is that the cGAN produces much
+more colorful outputs than either L1-trained baseline, at almost the same PSNR.
+Moving from the CNN to the U-Net changed colorfulness far less. Since the cGAN
+was also trained on more data, a matched run is needed to say how much of the gain
+comes from the adversarial loss itself. PSNR and colorfulness capture different
+aspects of quality and neither is sufficient on its own.
 
 The deployed system demonstrates that the gap between a research prototype and a
 usable application is bridgeable with modest engineering effort. The full

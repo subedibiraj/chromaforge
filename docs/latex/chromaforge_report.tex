@@ -48,7 +48,7 @@
     \small \href{https://github.com/subedibiraj/chromaforge}{github.com/subedibiraj/chromaforge} \\
     \small \texttt{contact@biraj-subedi.com.np}
 }
-\date{Technical Report $\cdot$ \today}
+\date{Technical Report $\cdot$ June 20, 2026 (revised December 31, 2026)}
 
 % ─────────────────────────────────────────────────────────────────────────────
 \begin{document}
@@ -106,7 +106,7 @@ viable with deep learning: Zhang et al.~\cite{zhang2016colorization} demonstrate
 that a classification-based CNN trained on millions of images could produce
 plausible colorizations without any user input, while Isola et
 al.~\cite{isola2017pix2pix} showed that a conditional adversarial objective
-(see Section~1.5 for a detailed review of related work)
+(see Section~2 for a detailed review of related work)
 encourages higher-chrominance, more visually vivid outputs compared to a
 pure regression formulation.
 
@@ -169,7 +169,7 @@ though at significantly higher computational cost.
 Our work does not propose a new method. Instead, we present a careful
 implementation and controlled comparison within the pix2pix framework,
 isolating the contributions of architecture (CNN vs.\ U-Net) and loss function
-(L1 vs.\ adversarial + L1) under matched experimental conditions.
+(L1 vs.\ adversarial + L1) with shared preprocessing and metrics, although training compute was not matched (see Section~5.2).
 
 % ── 2 ────────────────────────────────────────────────────────────────────────
 \section{Background}
@@ -233,8 +233,10 @@ despite not explicitly optimizing for colorfulness.
 % ── 3 ────────────────────────────────────────────────────────────────────────
 \section{Models}
 
-We compare three models. All share the same training data, preprocessing, and
-evaluation protocol. The only differences are the architecture and loss function.
+We compare three models. All use images from the same dataset, with the same
+preprocessing and evaluation metrics. They differ in architecture and loss
+function, and also in training compute: the two baselines were trained on fewer
+images and for fewer epochs than the cGAN (see Section~5.2).
 
 \subsection{Model 1 — CNN Regression Baseline}
 
@@ -287,10 +289,13 @@ Discriminator (Patch) & $(B, 3, 256, 256)$ & $(B, 1, 30, 30)$ \\
 
 \subsection{Dataset}
 
-All models are trained and evaluated on the COCO 2017 training split
-(118,287 images)~\cite{lin2014coco}. We apply a fixed 90/10 train/validation
-split with a seeded random shuffle (seed = 42) to ensure reproducibility across
-runs. Images are resized to $256\times256$ using Lanczos resampling.
+All models are trained and evaluated on images from the COCO 2017 training
+split~\cite{lin2014coco}. The cGAN uses the full split (118,287 images), while
+the two baselines use a 20,000-image random subset of it (see Section~5.2).
+For each model, the images are divided 90/10 into training and validation sets
+after a seeded random shuffle (seed = 42) to ensure reproducibility across runs.
+The validation sets therefore differ in size and content between the baselines
+(about 2,000 images) and the cGAN (about 11,800 images). Images are resized to $256\times256$ using Lanczos resampling.
 Approximately 2.3\% of images in the dataset are grayscale; these are excluded
 at load time since they carry no chrominance supervision signal.
 
@@ -299,7 +304,7 @@ at load time since they carry no chrominance supervision signal.
 The cGAN model (Model~3) was trained on the full COCO 2017 training set for
 100 epochs. The two baseline models (Models~1 and~2) were trained on a
 20,000-image random subset for 20 epochs due to computational constraints.
-We acknowledge this asymmetry as a limitation (see Section~7); the baseline
+We acknowledge this asymmetry as a limitation (see Section~8); the baseline
 results therefore represent a lower bound on what these architectures could
 achieve with matched compute. Despite this disadvantage, the baselines still
 achieve competitive PSNR and SSIM, which strengthens the conclusion that
@@ -360,7 +365,7 @@ predicted and ground-truth colorizations. Colorfulness is a reference-free
 perceptual metric measured on the predicted images only.
 $\uparrow$ = higher is better. Best value in each column is \textbf{bolded}.
 Note: baselines were trained on a 20k-image subset for 20 epochs; the cGAN
-was trained on the full 118k dataset for 100 epochs (see Section~4.2).}
+was trained on the full 118k dataset for 100 epochs (see Section~5.2).}
 \label{tab:results}
 \begin{tabular}{lccc}
 \toprule
